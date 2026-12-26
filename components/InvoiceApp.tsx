@@ -278,12 +278,11 @@ export default function InvoiceApp() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           refNo: header.refNo,
-          docType,
           date: header.date,
           attentionTo: header.attentionTo,
           jobSite: header.jobSite,
           total: total.toFixed(2),
-          itemCount: lineItems.filter((i) => i.description).length,
+          descriptions: lineItems.filter((i) => i.description).map((i) => i.description).join(', '),
         }),
       }).catch(() => {});
     }
