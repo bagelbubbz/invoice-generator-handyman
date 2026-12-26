@@ -144,7 +144,7 @@ export default function InvoiceApp() {
       const params = new URLSearchParams(window.location.search);
       const invoiceParam = params.get('invoice');
       if (invoiceParam) {
-        const decoded: InvoiceData = JSON.parse(decodeURIComponent(escape(atob(invoiceParam))));
+        const decoded: InvoiceData = JSON.parse(decodeURIComponent(invoiceParam));
         setBusinessInfo(decoded.businessInfo);
         setHeader(decoded.header);
         setLineItems(decoded.lineItems);
@@ -287,8 +287,12 @@ export default function InvoiceApp() {
   const handlePrint = () => {
     saveToHistory(invoiceData, total);
     if (businessInfo.webhookUrl) {
-      const shareData = { ...invoiceData, businessInfo: { ...invoiceData.businessInfo, logo: '', signature: '' } };
-      const invoiceUrl = `${window.location.origin}${window.location.pathname}?invoice=${btoa(unescape(encodeURIComponent(JSON.stringify(shareData))))}`;
+      let invoiceUrl = '';
+      try {
+        const shareData = { ...invoiceData, businessInfo: { ...invoiceData.businessInfo, logo: '', signature: '' } };
+        const encoded = encodeURIComponent(JSON.stringify(shareData));
+        invoiceUrl = `${window.location.origin}${window.location.pathname}?invoice=${encoded}`;
+      } catch {}
       fetch(businessInfo.webhookUrl, {
         method: 'POST',
         mode: 'no-cors',
