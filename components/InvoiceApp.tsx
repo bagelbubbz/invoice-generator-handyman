@@ -292,7 +292,8 @@ export default function InvoiceApp() {
         const shareData = { ...invoiceData, businessInfo: { ...invoiceData.businessInfo, logo: '', signature: '' } };
         const encoded = encodeURIComponent(JSON.stringify(shareData));
         invoiceUrl = `${window.location.origin}${window.location.pathname}?invoice=${encoded}`;
-      } catch {}
+        console.log('invoiceUrl length:', invoiceUrl.length, invoiceUrl.slice(0, 100));
+      } catch (err) { console.error('invoiceUrl error:', err); }
       fetch(businessInfo.webhookUrl, {
         method: 'POST',
         mode: 'no-cors',
