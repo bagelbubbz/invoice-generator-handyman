@@ -107,6 +107,7 @@ export default function InvoiceApp() {
   const [mounted, setMounted] = useState(false);
   const [history, setHistory] = useState<SavedInvoice[]>([]);
   const [showHistory, setShowHistory] = useState(false);
+  const [shareUrl, setShareUrl] = useState<string | null>(null);
   const [recordingId, setRecordingId] = useState<string | null>(null);
   const [translatingId, setTranslatingId] = useState<string | null>(null);
   const recognitionRef = useRef<any>(null);
@@ -290,10 +291,9 @@ export default function InvoiceApp() {
       let invoiceUrl = '';
       try {
         const shareData = { ...invoiceData, businessInfo: { ...invoiceData.businessInfo, logo: '', signature: '' } };
-        const encoded = encodeURIComponent(JSON.stringify(shareData));
-        invoiceUrl = `${window.location.origin}${window.location.pathname}?invoice=${encoded}`;
-        console.log('invoiceUrl length:', invoiceUrl.length, invoiceUrl.slice(0, 100));
-      } catch (err) { console.error('invoiceUrl error:', err); }
+        invoiceUrl = `${window.location.origin}${window.location.pathname}?invoice=${encodeURIComponent(JSON.stringify(shareData))}`;
+        setShareUrl(invoiceUrl);
+      } catch {}
       fetch(businessInfo.webhookUrl, {
         method: 'POST',
         mode: 'no-cors',
@@ -890,6 +890,17 @@ export default function InvoiceApp() {
               >
                 🖨 Print / Save as PDF
               </button>
+              {shareUrl && (
+                <div className="mt-2 p-3 bg-green-50 border border-green-200 rounded-xl">
+                  <p className="text-xs text-green-700 font-medium mb-1.5">📋 Invoice Link (click to copy):</p>
+                  <button
+                    onClick={() => { navigator.clipboard.writeText(shareUrl); alert('Link copied!'); }}
+                    className="text-xs text-blue-600 break-all text-left hover:underline w-full"
+                  >
+                    {shareUrl.slice(0, 60)}...
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>
