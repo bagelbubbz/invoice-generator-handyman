@@ -139,6 +139,21 @@ export default function InvoiceApp() {
       const hist = localStorage.getItem('ww_invoice_history');
       if (hist) setHistory(JSON.parse(hist));
     } catch {}
+    // Load invoice from ?invoice= URL param (shareable link)
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const invoiceParam = params.get('invoice');
+      if (invoiceParam) {
+        const decoded: InvoiceData = JSON.parse(decodeURIComponent(escape(atob(invoiceParam))));
+        setBusinessInfo(decoded.businessInfo);
+        setHeader(decoded.header);
+        setLineItems(decoded.lineItems);
+        setGst(decoded.gst);
+        setDocType(decoded.docType);
+        setDownPayment(decoded.downPayment);
+        window.history.replaceState({}, '', window.location.pathname);
+      }
+    } catch {}
   }, []);
 
   // Persist business info
@@ -272,6 +287,7 @@ export default function InvoiceApp() {
   const handlePrint = () => {
     saveToHistory(invoiceData, total);
     if (businessInfo.webhookUrl) {
+      const invoiceUrl = `${window.location.origin}${window.location.pathname}?invoice=${btoa(unescape(encodeURIComponent(JSON.stringify(invoiceData))))}`;
       fetch(businessInfo.webhookUrl, {
         method: 'POST',
         mode: 'no-cors',
@@ -283,6 +299,7 @@ export default function InvoiceApp() {
           jobSite: header.jobSite,
           total: total.toFixed(2),
           descriptions: lineItems.filter((i) => i.description).map((i) => i.description).join(', '),
+          invoiceUrl,
         }),
       }).catch(() => {});
     }
