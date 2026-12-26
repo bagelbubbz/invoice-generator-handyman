@@ -287,7 +287,8 @@ export default function InvoiceApp() {
   const handlePrint = () => {
     saveToHistory(invoiceData, total);
     if (businessInfo.webhookUrl) {
-      const invoiceUrl = `${window.location.origin}${window.location.pathname}?invoice=${btoa(unescape(encodeURIComponent(JSON.stringify(invoiceData))))}`;
+      const shareData = { ...invoiceData, businessInfo: { ...invoiceData.businessInfo, logo: '', signature: '' } };
+      const invoiceUrl = `${window.location.origin}${window.location.pathname}?invoice=${btoa(unescape(encodeURIComponent(JSON.stringify(shareData))))}`;
       fetch(businessInfo.webhookUrl, {
         method: 'POST',
         mode: 'no-cors',
