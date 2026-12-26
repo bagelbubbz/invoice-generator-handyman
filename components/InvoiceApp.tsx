@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import QuickAddPanel from './QuickAddPanel';
 import InvoiceDoc from './InvoiceDoc';
-import type { BusinessInfo, InvoiceHeader, LineItem, GSTSettings, SavedInvoice } from '@/lib/types';
+import type { BusinessInfo, InvoiceHeader, LineItem, GSTSettings, SavedInvoice, InvoiceData } from '@/lib/types';
 import type { PresetJob } from '@/lib/presets';
 
 const genId = () => `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
