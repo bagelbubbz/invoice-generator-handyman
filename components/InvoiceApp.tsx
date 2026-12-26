@@ -127,7 +127,7 @@ export default function InvoiceApp() {
           logo: parsed.logo || DEFAULT_BUSINESS.logo,
           signature: parsed.signature || DEFAULT_BUSINESS.signature,
           payNow: parsed.payNow ?? DEFAULT_BUSINESS.payNow,
-          webhookUrl: parsed.webhookUrl ?? DEFAULT_BUSINESS.webhookUrl,
+          webhookUrl: parsed.webhookUrl || DEFAULT_BUSINESS.webhookUrl,
         });
       }
     } catch {}
